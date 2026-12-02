@@ -14,7 +14,7 @@ export default defineConfig({
     proxy: {
       // 开发环境将 /api 请求代理到后端服务
       '/api': {
-        target: 'http://localhost:8124',
+        target: 'http://localhost:8123',
         changeOrigin: true,
         // SSE 长连接（电路图生成耗时较长）：禁用代理超时，避免连接被中间层提前断开
         timeout: 0,
