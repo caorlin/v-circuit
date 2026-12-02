@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.forcartech.mapper.circuit.CircuitWiresMapper">
+
+    <resultMap id="BaseResultMap" type="com.forcartech.model.entity.CircuitWires">
+            <id property="id" column="id" />
+            <result property="projectId" column="project_id" />
+            <result property="vehicleModelId" column="vehicle_model_id" />
+            <result property="diagramId" column="diagram_id" />
+            <result property="wireNo" column="wire_no" />
+            <result property="fromNode" column="from_node" />
+            <result property="fromPin" column="from_pin" />
+            <result property="toNode" column="to_node" />
+            <result property="toPin" column="to_pin" />
+            <result property="wireDiameter" column="wire_diameter" />
+            <result property="wireColor" column="wire_color" />
+            <result property="wireGauge" column="wire_gauge" />
+            <result property="wireLength" column="wire_length" />
+            <result property="moduleCode" column="module_code" />
+            <result property="creatorId" column="creator_id" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+            <result property="isDelete" column="is_delete" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,project_id,vehicle_model_id,diagram_id,wire_no,from_node,
+        from_pin,to_node,to_pin,wire_diameter,wire_color,
+        wire_gauge,wire_length,module_code,creator_id,create_time,
+        update_time,is_delete
+    </sql>
+
+
+    <sql id="Base_Column_List_CW">
+        cw.id,cw.project_id,cw.vehicle_model_id,cw.file_id,cw.file_metadata_id,cw.wire_no,cw.from_node,
+        cw.from_pin,cw.to_node,cw.to_pin,cw.wire_diameter,cw.wire_color,
+        cw.wire_gauge,cw.wire_length,cw.module_code,cw.create_time,cw.is_delete
+    </sql>
+
+    <select id="getDockingPluginFromConnection" resultType="com.forcartech.model.entity.CircuitWires">
+        WITH RECURSIVE node_chain AS (
+        SELECT
+        <include refid="Base_Column_List_CW"/>
+        FROM circuit_wires cw
+        WHERE cw.file_id = #{fileId}
+        AND cw.from_node in
+        <foreach collection="nodeNoList" item="node" open="(" close=")" separator=",">
+            #{node}
+        </foreach>
+        AND cw.from_pin in
+        <foreach collection="pinList" item="pin" open="(" close=")" separator=",">
+            #{pin}
+        </foreach>
+
+        UNION
+
+        SELECT
+        <include refid="Base_Column_List_CW"/>
+        FROM circuit_wires cw
+        JOIN node_chain n ON cw.from_node = n.to_node
+        WHERE cw.file_id = #{fileId}
+        AND n.to_node LIKE 'SP_%'
+        )
+        SELECT DISTINCT <include refid="Base_Column_List"/>
+        FROM node_chain;
+    </select>
+    <select id="getDockingPluginToConnection" resultType="com.forcartech.model.entity.CircuitWires">
+        WITH RECURSIVE node_chain AS (
+        SELECT
+        <include refid="Base_Column_List_CW"/>
+        FROM circuit_wires cw
+        WHERE cw.file_id = #{fileId}
+        AND cw.to_node in
+        <foreach collection="nodeNoList" item="node" open="(" close=")" separator=",">
+            #{node}
+        </foreach>
+        AND cw.to_pin in
+        <foreach collection="pinList" item="pin" open="(" close=")" separator=",">
+            #{pin}
+        </foreach>
+
+        UNION
+
+        SELECT
+        <include refid="Base_Column_List_CW"/>
+        FROM circuit_wires cw
+        JOIN node_chain n ON cw.to_node = n.from_node
+        WHERE cw.file_id = #{fileId}
+        AND n.from_node LIKE 'SP_%'
+        )
+        SELECT DISTINCT <include refid="Base_Column_List"/>
+        FROM node_chain;
+    </select>
+</mapper>

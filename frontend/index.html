@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<!-- data-vc-theme 默认落在 html 上：让「未加载主题 store 的页面」也有确定值，
+     避免属性缺失时 :root[data-vc-theme='dark'] 永不命中的歧义。store 加载后会按
+     localStorage 覆盖它（见 stores/vcTheme.ts）。 -->
+<html lang="" data-vc-theme="light">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>V-Circuit</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

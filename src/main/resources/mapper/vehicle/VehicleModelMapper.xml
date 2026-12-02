@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.forcartech.mapper.vehicle.VehicleModelMapper">
+
+    <resultMap id="BaseResultMap" type="com.forcartech.model.entity.VehicleModel">
+            <id property="id" column="id" />
+            <result property="projectId" column="project_id" />
+            <result property="vin" column="vin" />
+            <result property="brandName" column="brand_name" />
+            <result property="seriesName" column="series_name" />
+            <result property="modelName" column="model_name" />
+            <result property="year" column="year" />
+            <result property="creatorId" column="creator_id" />
+            <result property="createTime" column="create_time" />
+            <result property="isDelete" column="is_delete" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,project_id,vin,brand_name,series_name,model_name,
+        year,creator_id,create_time,is_delete
+    </sql>
+</mapper>

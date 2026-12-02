@@ -1,0 +1,247 @@
+/* ============================================================
+ * V-Circuit 汽车电路风格 · 图纸蓝图风（Blueprint）
+ * 米白图纸底 + 细网格 + 深蓝主色 + 等宽编号
+ * 全局设计令牌：修改这里的变量即可整体换肤
+ *
+ * 主题切换：`<html data-vc-theme="light|dark">`，由 stores/vcTheme.ts 维护并持久化。
+ * ⚠️ 铁律：**画布（电路图绘制面）不参与暗色切换**。
+ *   X6 的 graph background 与端口圆点/线色/标注字色都是「岚图标准」契约值
+ *   （画布底 #f4f7fc、端口圆点 transparent、线色 14 色值…），且必须与 SVG 导出
+ *   保持一致 —— 换肤只能改「应用框架」（页面/面板/工具栏/弹窗），
+ *   任何绘制契约色都不要放进会被暗色覆盖的变量里。
+ * ============================================================ */
+:root {
+  /* 背景层级（浅色蓝图纸） */
+  --vc-bg-page: #eef2f8;
+  --vc-bg-panel: #ffffff;
+  --vc-bg-panel-2: #f2f6fc;
+  --vc-bg-header: #16305c;
+  --vc-bg-sider: #16305c;
+  --vc-bg-elevated: #ffffff;
+  --vc-bg-hover: rgba(29, 78, 216, 0.08);
+
+  /* 边框与分割线 */
+  --vc-border: #cbd7e8;
+  --vc-border-strong: #9fb4d6;
+
+  /* 文字（深藏青） */
+  --vc-text: #1b2a44;
+  --vc-text-secondary: #5b6b84;
+  --vc-text-muted: #8b99b0;
+
+  /* 蓝图主色 */
+  --vc-primary: #1d4ed8;
+  --vc-primary-strong: #1e40af;
+  --vc-primary-soft: rgba(29, 78, 216, 0.1);
+
+  /* 线缆四色语义（浅底加深） */
+  --vc-wire-red: #dc2626;
+  --vc-wire-blue: #2563eb;
+  --vc-wire-green: #16a34a;
+  --vc-wire-yellow: #d97706;
+
+  /* 状态色 */
+  --vc-success: #16a34a;
+  --vc-warning: #d97706;
+  --vc-error: #dc2626;
+  --vc-info: #0284c7;
+
+  /* 深蓝顶栏 / 侧栏 / 页脚专用 */
+  --vc-navy: #16305c;
+  --vc-navy-2: #1d3d70;
+  --vc-navy-border: #2c4d80;
+  --vc-on-navy: #eef3fb;
+  --vc-on-navy-muted: #a9bcd8;
+
+  /* 蓝图网格纹理 */
+  --vc-grid-line: rgba(29, 78, 216, 0.06);
+  --vc-grid-size: 20px;
+
+  /* 字体 */
+  --vc-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC',
+    'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  --vc-font-mono: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', Consolas,
+    'Courier New', monospace;
+
+  /* 圆角与阴影 */
+  --vc-radius: 8px;
+  --vc-radius-sm: 6px;
+  --vc-shadow: 0 2px 10px rgba(17, 40, 84, 0.08);
+  --vc-glow-primary: 0 0 12px rgba(29, 78, 216, 0.18);
+}
+
+/* ---------- 基础元素 ---------- */
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background:
+    linear-gradient(var(--vc-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--vc-grid-line) 1px, transparent 1px),
+    var(--vc-bg-page);
+  background-size:
+    var(--vc-grid-size) var(--vc-grid-size),
+    var(--vc-grid-size) var(--vc-grid-size),
+    auto;
+  color: var(--vc-text);
+  font-family: var(--vc-font);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 蓝图网格背景（供需要重复网格的区域复用） */
+.vc-blueprint-grid {
+  background:
+    linear-gradient(var(--vc-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--vc-grid-line) 1px, transparent 1px),
+    var(--vc-bg-page);
+  background-size:
+    var(--vc-grid-size) var(--vc-grid-size),
+    var(--vc-grid-size) var(--vc-grid-size),
+    auto;
+}
+
+/* 全局滚动条 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--vc-bg-page);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--vc-border);
+  border-radius: 6px;
+  border: 2px solid var(--vc-bg-page);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--vc-border-strong);
+}
+
+::selection {
+  background: rgba(59, 130, 246, 0.35);
+  color: #ffffff;
+}
+
+/* 等宽数字（编号、线号、ID 等） */
+.vc-mono {
+  font-family: var(--vc-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 顶部品牌区线缆色强调条 */
+.vc-wire-strip {
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--vc-wire-red) 0%,
+    var(--vc-wire-red) 25%,
+    var(--vc-wire-yellow) 25%,
+    var(--vc-wire-yellow) 50%,
+    var(--vc-wire-green) 50%,
+    var(--vc-wire-green) 75%,
+    var(--vc-wire-blue) 75%,
+    var(--vc-wire-blue) 100%
+  );
+}
+
+/* ---------- antd 消息/通知（静态 API 不受 ConfigProvider 覆盖） ---------- */
+.ant-message-notice-content {
+  background: var(--vc-bg-elevated);
+  color: var(--vc-text);
+  box-shadow: var(--vc-shadow);
+}
+
+.ant-message .anticon {
+  color: var(--vc-primary);
+}
+
+/* ============================================================
+ * 暗色主题（应用框架层）
+ *
+ * 只覆盖「框架」令牌；绘制契约色（见文件头铁律）不在此列。
+ * 深蓝顶栏/侧栏在暗色下改为更深的黛蓝，保持与浅色相同的层级关系
+ * （顶栏最深 → 面板次之 → 页面最浅），避免暗色里出现「面板比页面还亮」的倒挂。
+ * ============================================================ */
+:root[data-vc-theme='dark'] {
+  /* 背景层级（深黛蓝，最浅的是页面） */
+  --vc-bg-page: #0f172a;
+  --vc-bg-panel: #16203a;
+  --vc-bg-panel-2: #1b2745;
+  --vc-bg-header: #0b1424;
+  --vc-bg-sider: #0b1424;
+  --vc-bg-elevated: #1b2745;
+  --vc-bg-hover: rgba(96, 165, 250, 0.14);
+
+  /* 边框与分割线 */
+  --vc-border: #2b3a5c;
+  --vc-border-strong: #3d5079;
+
+  /* 文字（浅灰蓝） */
+  --vc-text: #e6edf9;
+  --vc-text-secondary: #a8b8d4;
+  --vc-text-muted: #7c8cad;
+
+  /* 蓝图主色：暗底下提亮一档，保证 4.5:1 对比 */
+  --vc-primary: #60a5fa;
+  --vc-primary-strong: #93c5fd;
+  --vc-primary-soft: rgba(96, 165, 250, 0.16);
+
+  /* 线缆四色语义（深底提亮） */
+  --vc-wire-red: #f87171;
+  --vc-wire-blue: #60a5fa;
+  --vc-wire-green: #4ade80;
+  --vc-wire-yellow: #fbbf24;
+
+  /* 状态色 */
+  --vc-success: #4ade80;
+  --vc-warning: #fbbf24;
+  --vc-error: #f87171;
+  --vc-info: #38bdf8;
+
+  /* 深蓝顶栏 / 侧栏 / 页脚专用 */
+  --vc-navy: #0b1424;
+  --vc-navy-2: #12203c;
+  --vc-navy-border: #22345c;
+  --vc-on-navy: #e6edf9;
+  --vc-on-navy-muted: #9fb2d4;
+
+  /* 蓝图网格纹理：暗底下需要更亮才看得见 */
+  --vc-grid-line: rgba(96, 165, 250, 0.09);
+
+  /* 圆角与阴影 */
+  --vc-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  --vc-glow-primary: 0 0 12px rgba(96, 165, 250, 0.28);
+}
+
+/* 暗色下的滚动条 / 选区 */
+:root[data-vc-theme='dark'] ::-webkit-scrollbar-track {
+  background: var(--vc-bg-page);
+}
+
+:root[data-vc-theme='dark'] ::selection {
+  background: rgba(96, 165, 250, 0.4);
+  color: #0f172a;
+}
+
+/* ============================================================
+ * 画布契约色钉定（暗色模式下也必须保持图纸浅底）
+ *
+ * X6 的 graph background 已在组件内硬编码 #f4f7fc，这里把「画布容器」也钉住，
+ * 避免图小于容器时露出一圈暗色底（那会让画布与 SVG 导出的观感不一致）。
+ * ============================================================ */
+:root[data-vc-theme='dark'] .circuit-detail__canvas-wrapper {
+  background: #f4f7fc;
+}
+
+/* 画布内的空白点击区/拖放提示沿用图纸底，不跟随暗色 */
+:root[data-vc-theme='dark'] .circuit-viewer__canvas {
+  background: #f4f7fc;
+}

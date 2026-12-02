@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.forcartech.mapper.file.FileTableExtractTaskMapper">
+
+    <resultMap id="BaseResultMap" type="com.forcartech.model.entity.FileTableExtractTask">
+            <id property="id" column="id" />
+            <result property="fileMetadataId" column="file_metadata_id" />
+            <result property="userId" column="user_id" />
+            <result property="projectId" column="project_id" />
+            <result property="vehicleModelId" column="vehicle_model_id" />
+            <result property="parseType" column="parse_type" />
+            <result property="status" column="status" />
+            <result property="progress" column="progress" />
+            <result property="totalRows" column="total_rows" />
+            <result property="parseStartTime" column="parse_start_time" />
+            <result property="parseEndTime" column="parse_end_time" />
+            <result property="errorMessage" column="error_message" />
+            <result property="resultStorageKey" column="result_storage_key" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+            <result property="isDelete" column="is_delete" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,file_metadata_id,user_id,project_id,vehicle_model_id,parse_type,
+        status,progress,total_rows,parse_start_time,parse_end_time,
+        error_message,result_storage_key,create_time,update_time,is_delete
+    </sql>
+</mapper>
